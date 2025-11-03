@@ -2,10 +2,18 @@
 import Link from 'next/link'
 import React, { useState } from 'react'
 import NavItem from './NavItem';
+import { User } from '@prisma/client';
 
-const Navbar = () => {
+interface NavbarProps {
+    currentUser?: User | null;
+}
+
+const Navbar = ({currentUser}: NavbarProps) => {
     //nextjs 에서 기본컴포넌트는 서버컴포넌트->usestate같은 훅스 사용못함-> 사용하려면 맨위에 use client 꼭 명시 해줘야함
     const [menu, setMenu] = useState(false);
+
+    console.log('currentUser',currentUser);
+
     const handleMenu = () => {
         setMenu(!menu);
     }
@@ -24,7 +32,7 @@ const Navbar = () => {
 
 {/* sm 보다 클때 보이게 */}
             <div className='hidden sm:block'>
-                <NavItem/>
+                <NavItem currentUser={currentUser}/>
             </div>
         </div>
         {/* sm보다 클때 안보이게 */}
